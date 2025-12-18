@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moja stránka</title>
+  <meta name="description" content="Jednoduchá webová stránka hostovaná na GitHub Pages." />
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1a2f; --text:#e6eefc; --muted:#9bb0d1;
+      --accent:#6aa9ff; --border:rgba(255,255,255,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(900px 500px at 10% 10%, rgba(106,169,255,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 20%, rgba(160,106,255,.14), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .wrap{max-width:980px; margin:0 auto; padding:28px 18px 56px;}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:18px 18px; border:1px solid var(--border); background:rgba(15,26,47,.65);
+      border-radius:18px; backdrop-filter: blur(8px);
+      position:sticky; top:14px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:0;}
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(106,169,255,.9), rgba(160,106,255,.85));
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+      flex:0 0 auto;
+    }
+    .brand h1{font-size:16px; margin:0; letter-spacing:.2px}
+    .brand p{margin:2px 0 0; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    nav{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    nav a{
+      text-decoration:none; padding:9px 12px; border-radius:12px;
+      border:1px solid var(--border); background:rgba(255,255,255,.04);
+      font-size:13px;
+    }
+    nav a:hover{border-color:rgba(106,169,255,.55)}
+    .hero{margin-top:18px; display:grid; grid-template-columns: 1.1fr .9fr; gap:18px;}
+    .card{
+      border:1px solid var(--border); background:rgba(15,26,47,.55);
+      border-radius:18px; padding:18px;
+    }
+    .card h2{margin:0 0 10px; font-size:20px}
+    .card p{margin:0 0 12px; color:var(--muted); line-height:1.55}
+    .pillrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .pill{
+      font-size:12px; padding:7px 10px; border-radius:999px;
+      border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--text);
+    }
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    button{
+      cursor:pointer; border:1px solid var(--border); border-radius:14px;
+      padding:10px 12px; background:rgba(255,255,255,.04); color:var(--text);
+      font-weight:600;
+    }
+    button.primary{
+      border-color:rgba(106,169,255,.55);
+      background: linear-gradient(135deg, rgba(106,169,255,.35), rgba(160,106,255,.30));
+    }
+    button:hover{border-color:rgba(106,169,255,.55)}
+    .grid{
+      margin-top:18px; display:grid; gap:14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .mini h3{margin:0 0 6px; font-size:15px}
+    .mini p{margin:0; color:var(--muted); font-size:13px; line-height:1.55}
+    .footer{margin-top:24px; color:var(--muted); font-size:12px}
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px; padding:2px 6px; border-radius:8px;
+      border:1px solid var(--border); background:rgba(255,255,255,.04);
+    }
+    .note{
+      margin-top:12px; padding:12px; border-radius:14px;
+      border:1px dashed rgba(255,255,255,.18); color:var(--muted); font-size:13px; line-height:1.55;
+    }
+    @media (max-width: 860px){
+      .hero{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr}
+      header{position:static}
+      nav{justify-content:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div style="min-width:0">
+          <h1>Moja GitHub Pages stránka</h1>
+          <p id="subtitle">Jednoduchý statický web – bez buildovania.</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#o">O mne</a>
+        <a href="#projekty">Projekty</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h2>Funguje to hneď po skopírovaní do GitHubu.</h2>
+        <p>
+          Toto je jedna stránka v jednom súbore. GitHub Pages z nej spraví verejný web bez servera.
+          Výhoda: minimum pohyblivých častí, minimum vecí čo sa môžu pokaziť.
+        </p>
+        <div class="pillrow" aria-label="Tagy">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">GitHub Pages</span>
+        </div>
+
+        <div class="cta">
+          <button class="primary" id="btnHello">Klikni – rýchly test</button>
+          <button id="btnCopy">Skopíruj URL stránky</button>
+        </div>
+
+        <div class="note" id="note">
+          Tip: keď bude stránka live, URL bude vyzerať ako:
+          <span class="kbd">https://TVOJ-USER.github.io/NAZOV-REPO/</span>
+        </div>
+      </div>
+
+      <div class="card" id="o">
+        <h2>O mne</h2>
+        <p>
+          Sem si doplníš text. Ak chceš, spravím ti to ako jednoduché osobné portfólio alebo landing page na jeden produkt.
+        </p>
+        <p class="footer">
+          Posledná aktualizácia: <span id="today"></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="grid" id="projekty">
+      <div class="card mini">
+        <h3>Projekt 1</h3>
+        <p>Jedna veta: čo to rieši, pre koho, a aký je výsledok.</p>
+      </div>
+      <div class="card mini">
+        <h3>Projekt 2</h3>
+        <p>Jedna veta: čo to rieši, pre koho, a aký je výsledok.</p>
+      </div>
+      <div class="card mini">
+        <h3>Projekt 3</h3>
+        <p>Jedna veta: čo to rieši, pre koho, a aký je výsledok.</p>
+      </div>
+    </section>
+
+    <section class="card" id="kontakt" style="margin-top:18px">
+      <h2>Kontakt</h2>
+      <p>
+        Email: <a href="mailto:example@email.com">example@email.com</a><br/>
+        LinkedIn: <a href="#" onclick="return false;">doplním neskôr</a>
+      </p>
+      <p class="footer">
+        Poznámka: GitHub Pages je statický hosting. Ak chceš formulár s odoslaním emailu, použijeme externú službu (Formspree a pod.).
+      </p>
+    </section>
+
+    <p class="footer">
+      © <span id="year"></span> • Hostované na GitHub Pages
+    </p>
+  </div>
+
+  <script>
+    const elYear = document.getElementById("year");
+    const elToday = document.getElementById("today");
+    elYear.textContent = new Date().getFullYear();
+    elToday.textContent = new Date().toLocaleDateString("sk-SK", { year:"numeric", month:"long", day:"numeric" });
+
+    document.getElementById("btnHello").addEventListener("click", () => {
+      alert("OK — JavaScript funguje.");
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const url = location.href;
+      try{
+        await navigator.clipboard.writeText(url);
+        document.getElementById("note").textContent = "Skopírované do schránky: " + url;
+      }catch(e){
+        document.getElementById("note").textContent = "Nepodarilo sa skopírovať automaticky. URL: " + url;
+      }
+    });
+  </script>
+</body>
+</html>
